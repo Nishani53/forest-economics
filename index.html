@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canopy & Capital — the forest economics game</title>
+  <meta name="description" content="A free browser game for forest economics and management classes. Run a forest, make the calls, and see how close you came to the best possible answer.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <section class="hero" aria-label="Welcome">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="eyebrow">A forest economics game for the classroom</div>
+      <h1>Run a forest. <em>Make the call.</em></h1>
+      <p class="lead">Grow stands, spend budgets and time your harvests. After every round you see how close you came to the best possible answer, and why.</p>
+      <form class="join" id="join" autocomplete="off">
+        <label for="code">Got a class code from your lecturer?</label>
+        <div class="join-row">
+          <input id="code" name="code" placeholder="CUT-NE-2-K7QF" aria-describedby="join-err" spellcheck="false">
+          <button class="btn primary" type="submit">Join game</button>
+        </div>
+        <div class="err" id="join-err" role="alert"></div>
+        <div class="join-alt">
+          <a href="#modules">No code? Pick a module and play</a>
+          <a href="lecturer.html">I am a lecturer</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="modules">
+      <div class="section-head">
+        <div><div class="eyebrow">Modules</div><h2>Choose a mission</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">Each module fits one lab period. Ready modules are playable now; the rest are on the way.</p>
+      </div>
+      <div id="module-areas"></div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">How a lab works</div>
+      <h2>Learn it in lecture. Decide it in the game.</h2>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Get a class code</h3><p class="muted">The lecturer creates a code. Every team in the room gets the same forest, prices and rules.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Play in teams</h3><p class="muted">Teams of two to four make the decisions. Each round has a different goal or budget.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>See the best answer</h3><p class="muted">The game reveals the optimum, scores the decision and explains the theory behind it.</p></div>
+        <div class="step"><div class="step-n">4</div><h3>Report the result code</h3><p class="muted">The lecturer checks each team's result code and ranks the room. No accounts, no server.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="history-wrap" hidden>
+      <div class="eyebrow">On this computer</div>
+      <h2>Recent games</h2>
+      <div class="history" id="history"></div>
+    </section>
+  </main>
+
+  <footer>
+    Canopy &amp; Capital · free and open source · all scenarios, numbers and characters are fictional and made for this game.<br>
+    <a href="https://github.com/">Source on GitHub</a> · <a href="lecturer.html">Lecturer tools</a>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
