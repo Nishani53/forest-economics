@@ -1,6 +1,7 @@
 # Canopy & Capital
 
 **A free browser game for forest economics and management classes.**
+Designed by [Naresh Khanal](https://nareshkhanal.com.np/) · Play it at **https://nareshkhanal.com.np/forest-economics/**
 Student teams run a forest, make the calls and see how close they came to the best possible answer, and why.
 
 - Runs entirely in the browser. No server, no accounts, no installs.

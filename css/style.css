@@ -104,6 +104,11 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 .history { display: grid; gap: 8px; }
 .history-row { display: flex; justify-content: space-between; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; flex-wrap: wrap; }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 48px 16px 36px; }
+.site-foot { border-top: 1px solid var(--line); margin-top: 32px; padding: 28px 16px 36px; }
+.site-foot p { margin: 0 0 6px; }
+.site-foot .credit { font-size: 15px; color: var(--ink); font-weight: 500; }
+.site-foot .credit a { font-weight: 700; color: var(--forest); text-decoration: none; }
+.site-foot .credit a:hover { text-decoration: underline; }
 
 /* ---------- game shell ---------- */
 .game-wrap { max-width: 1320px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 40px; }
