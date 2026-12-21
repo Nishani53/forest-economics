@@ -417,75 +417,15 @@ svg.chart { width: 100%; height: auto; }
 }
 .demo-row .btn { justify-self: start; }
 
-/* ==========================================
-   FOOTER TYPOGRAPHY AND READABILITY
-   ========================================== */
-
-footer {
-    font-size: 16px;
-    line-height: 1.7;
-    padding: 32px 20px;
-    text-align: center;
-}
-
-footer p {
-    font-size: 16px;
-    line-height: 1.7;
-    margin: 12px 0;
-}
-
-footer strong {
-    font-size: 20px;
-    font-weight: 700;
-}
-
-footer a {
-    font-size: 16px;
-    font-weight: 500;
-    text-underline-offset: 4px;
-}
-
-footer strong a {
-    font-size: inherit;
-    font-weight: 700;
-}
-
-footer small {
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-footer nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 20px;
-    margin-top: 20px;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-/* Mobile responsiveness */
-
+/* ---------- Footer: larger and easier to read ---------- */
+.site-foot { padding: 32px 20px 40px; text-align: center; font-size: 16px; line-height: 1.7; }
+.site-foot p { margin: 0 0 10px; font-size: 16px; }
+.site-foot .credit { font-size: 20px; font-weight: 600; }
+.site-foot .credit a { font-weight: 700; }
+.site-foot p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+.site-foot a { text-underline-offset: 4px; }
 @media (max-width: 600px) {
-    footer {
-        padding: 24px 16px;
-        font-size: 15px;
-    }
-
-    footer p,
-    footer a {
-        font-size: 15px;
-    }
-
-    footer strong {
-        font-size: 18px;
-    }
-
-    footer nav {
-        gap: 10px 16px;
-    }
+  .site-foot { padding: 24px 16px 32px; }
+  .site-foot p { font-size: 15px; }
+  .site-foot .credit { font-size: 18px; }
 }
-
