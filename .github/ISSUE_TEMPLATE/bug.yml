@@ -1,0 +1,30 @@
+name: Bug report
+description: Help improve Canopy and Capital
+body:
+  - type: markdown
+    attributes:
+      value: Do not include personal or student information.
+  - type: textarea
+    id: field0
+    attributes:
+      label: Module and class code
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: Browser and device
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
