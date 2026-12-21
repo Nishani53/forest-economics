@@ -1,0 +1,24 @@
+name: Teaching feedback
+description: Help improve Canopy and Capital
+body:
+  - type: markdown
+    attributes:
+      value: Do not include personal or student information.
+  - type: textarea
+    id: field0
+    attributes:
+      label: Learning objective
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: Teaching context
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: true
