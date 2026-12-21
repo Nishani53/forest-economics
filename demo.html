@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided demo — Canopy &amp; Capital</title>
+  <meta name="description" content="Try one forest investment decision, then play a short mission. No class code needed.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <nav class="lab-nav section" aria-label="Site">
+    <a href="index.html">Modules</a>
+    <a href="demo.html">Guided demo</a>
+    <a href="lab.html">Economics lab</a>
+    <a href="simulator.html">Estate simulator</a>
+    <a href="resources.html">Teaching resources</a>
+    <a href="instructor-manual.html">Instructor manual</a>
+    <a href="lecturer.html">Lecturer tools</a>
+    <a href="about.html">About &amp; cite</a>
+    <a href="feedback.html">Feedback</a>
+  </nav>
+  <main class="section tool-page">
+    <div class="eyebrow">Guided demo</div>
+    <h1>Try it in two minutes</h1>
+    <p class="lead">Make one quick investment decision, then play a short mission. No class code is needed.</p>
+
+    <section class="card">
+      <h2>1 · One quick decision</h2>
+      <p>Planting costs <b>$1,000</b> today and returns <b>$1,500</b> in <b>5 years</b>. The discount rate is <b>5%</b> a year. Should you invest, judging by NPV alone?</p>
+      <div class="lab-grid demo-row">
+        <label>Your decision
+          <select id="answer">
+            <option value="">Choose an answer</option>
+            <option value="yes">Invest</option>
+            <option value="no">Do not invest</option>
+          </select></label>
+        <button class="btn primary" id="check" type="button">Check my answer</button>
+      </div>
+      <p id="explanation" class="lesson-text" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>2 · Play a real mission</h2>
+      <p>This practice code gives everyone the same scenario, so you can compare answers with a colleague. Enter a team name, choose an option in each of the three rounds, and read the worked solution after each one.</p>
+      <a class="btn primary" href="play.html?code=HOL-GEN-1-DEMO">Play Holiday Tree Farm</a>
+    </section>
+
+    <section class="card">
+      <h2>3 · Explore further</h2>
+      <p><a href="index.html#modules">All 20 modules</a> · <a href="lab.html">Economics lab</a> · <a href="simulator.html">Estate simulator</a> · <a href="lecturer.html">Lecturer tools</a></p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p class="credit">Designed by <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">Naresh Khanal</a> · <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">nareshkhanal.com.np</a></p>
+    <p>All numbers are illustrative and made for teaching. They are realistic in range, not market data.</p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.getElementById('top').replaceWith(CC.topBar({ extra: CC.h('a', { href: 'lecturer.html' }, 'Lecturer tools') }));
+  </script>
+  <script>
+    document.getElementById('check').addEventListener('click', function () {
+      var a = document.getElementById('answer').value;
+      var npv = 1500 / Math.pow(1.05, 5) - 1000;
+      var out = document.getElementById('explanation');
+      if (!a) { out.textContent = 'Choose an answer first.'; return; }
+      out.textContent = (a === 'yes' ? 'Correct. ' : 'Not quite. ') + 'NPV = $1,500 ÷ 1.05^5 − $1,000 = $' + npv.toFixed(2) + '. The NPV is positive, so investing earns more than the 5% you could get elsewhere.';
+      CC.sfx(a === 'yes' ? 'win' : 'warn');
+    });
+  </script>
+</body>
+</html>

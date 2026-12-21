@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; cite — Canopy &amp; Capital</title>
+  <meta name="description" content="About Canopy &amp; Capital, an open-source forest economics teaching platform, and how to cite it.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <nav class="lab-nav section" aria-label="Site">
+    <a href="index.html">Modules</a>
+    <a href="demo.html">Guided demo</a>
+    <a href="lab.html">Economics lab</a>
+    <a href="simulator.html">Estate simulator</a>
+    <a href="resources.html">Teaching resources</a>
+    <a href="instructor-manual.html">Instructor manual</a>
+    <a href="lecturer.html">Lecturer tools</a>
+    <a href="about.html">About &amp; cite</a>
+    <a href="feedback.html">Feedback</a>
+  </nav>
+  <main class="section tool-page">
+    <div class="eyebrow">About</div>
+    <h1>About Canopy &amp; Capital</h1>
+    <p class="lead">An open-source platform that connects forest economics theory with practical decisions. Developed by Naresh Khanal for students, lecturers and independent learners.</p>
+
+    <section class="card">
+      <h2>What you can explore</h2>
+      <ul>
+        <li>Two full simulations: <b>When to Cut?</b> and <b>Woodlot Budget</b>.</li>
+        <li>18 short decision missions, from NPV and auctions to carbon credits and trade.</li>
+        <li>An <a href="lab.html">Economics lab</a> and a 60-year <a href="simulator.html">estate simulator</a>.</li>
+        <li>Class codes that give every team in a section the same scenario, and a new one for each section.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Scientific scope</h2>
+      <p>Scenarios are synthetic and realistic in range; they are not forecasts or market data. The short optimization missions compare four predefined options rather than solving full models. Result codes are checksums, not secure grades. The platform’s effect on learning and its calibration to particular regions have not yet been independently evaluated.</p>
+    </section>
+
+    <section class="card">
+      <h2>How to cite</h2>
+      <p>Khanal, N. (2026). <i>Canopy &amp; Capital</i> (Version 2.0.0) [Computer software]. https://github.com/Nishani53/forest-economics</p>
+      <p><a class="btn ghost" href="CITATION.cff" download>Download citation file (CITATION.cff)</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Open source</h2>
+      <p>The code is free to use and adapt under the MIT license: <a href="https://github.com/Nishani53/forest-economics" target="_blank" rel="noopener">github.com/Nishani53/forest-economics</a>. To report a problem or suggest a classroom improvement, see <a href="feedback.html">Feedback</a>.</p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p class="credit">Designed by <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">Naresh Khanal</a> · <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">nareshkhanal.com.np</a></p>
+    <p>All numbers are illustrative and made for teaching. They are realistic in range, not market data.</p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.getElementById('top').replaceWith(CC.topBar({ extra: CC.h('a', { href: 'lecturer.html' }, 'Lecturer tools') }));
+  </script>
+</body>
+</html>

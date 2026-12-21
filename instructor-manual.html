@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instructor manual — Canopy &amp; Capital</title>
+  <meta name="description" content="How to run Canopy &amp; Capital in class: preparation, a 50-minute lesson, a rubric and the module directory.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <nav class="lab-nav section" aria-label="Site">
+    <a href="index.html">Modules</a>
+    <a href="demo.html">Guided demo</a>
+    <a href="lab.html">Economics lab</a>
+    <a href="simulator.html">Estate simulator</a>
+    <a href="resources.html">Teaching resources</a>
+    <a href="instructor-manual.html">Instructor manual</a>
+    <a href="lecturer.html">Lecturer tools</a>
+    <a href="about.html">About &amp; cite</a>
+    <a href="feedback.html">Feedback</a>
+  </nav>
+  <main class="section tool-page manual">
+    <div class="eyebrow">Instructor manual · Version 2.0</div>
+    <h1>Running Canopy &amp; Capital in class</h1>
+    <p class="lead">Everything a lecturer needs on one page. Print it or save it as a PDF.</p>
+    <p class="no-print"><button class="btn ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>
+
+    <section class="card">
+      <h2>Before class</h2>
+      <ol>
+        <li>Choose a module that matches your learning objective (see the directory below).</li>
+        <li>Open <a href="lecturer.html">Lecturer tools</a>, choose the module and level, and create a class code. Use a new code for each section.</li>
+        <li>Play the scenario yourself and look up its answer key. Check the assumptions against your course materials.</li>
+        <li>Share the website and the class code. Ask teams to use team names, not personal names.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>A 50-minute lesson</h2>
+      <table class="key-table">
+        <tr><th>0–10 min</th><td>Introduce the theory, the formula and the units.</td></tr>
+        <tr><th>10–15 min</th><td>Demonstrate the screen with the <a href="demo.html">guided demo</a>.</td></tr>
+        <tr><th>15–35 min</th><td>Teams play a decision mission (or selected rounds of a full simulation).</td></tr>
+        <tr><th>35–45 min</th><td>Compare choices and the worked solutions. Check result codes on the scoreboard.</td></tr>
+        <tr><th>45–50 min</th><td>Exit question: one of the discussion questions from the debrief.</td></tr>
+      </table>
+      <p class="muted small">When to Cut? and Woodlot Budget each need 45–60 minutes on their own.</p>
+    </section>
+
+    <section class="card">
+      <h2>Assessment rubric (100 points)</h2>
+      <table class="key-table">
+        <tr><th>Economic reasoning (40)</th><td>Explains why the best option wins and what would change the answer.</td></tr>
+        <tr><th>Calculations and units (30)</th><td>Correct formula, correct numbers, units stated.</td></tr>
+        <tr><th>Trade-offs (20)</th><td>Interprets what each option gains and gives up.</td></tr>
+        <tr><th>Reflection (10)</th><td>Names at least one thing the model leaves out and how it could matter.</td></tr>
+      </table>
+      <p class="muted small">This rubric is for written follow-up and is separate from the game score.</p>
+    </section>
+
+    <section class="card">
+      <h2>After class</h2>
+      <p>Collect team names and result codes, check them on the scoreboard and export the CSV. The Excel-bridge workbooks open in any spreadsheet program; ask students to explain where their answer differs from the best one.</p>
+    </section>
+
+    <section class="card">
+      <h2>Module directory</h2>
+      <table class="key-table" id="module-dir"></table>
+    </section>
+
+    <section class="card">
+      <h2>Limits and privacy</h2>
+      <p>Use the game for practice and formative assessment, not secure exams. Scores are stored only in each browser, and clearing it erases them. Scenarios are synthetic, and the short optimization missions compare predefined options. Do not enter sensitive student information.</p>
+      <p>More: <a href="resources.html">formulas, discussion questions and readings</a> · <a href="feedback.html">feedback</a>.</p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p class="credit">Designed by <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">Naresh Khanal</a> · <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">nareshkhanal.com.np</a></p>
+    <p>All numbers are illustrative and made for teaching. They are realistic in range, not market data.</p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.getElementById('top').replaceWith(CC.topBar({ extra: CC.h('a', { href: 'lecturer.html' }, 'Lecturer tools') }));
+  </script>
+  <script>
+    (function () {
+      var t = document.getElementById('module-dir');
+      t.appendChild(CC.h('tr', null, CC.h('th', null, 'Module'), CC.h('th', null, 'Topic'), CC.h('th', null, 'Time')));
+      CC.MODULES.forEach(function (m) {
+        t.appendChild(CC.h('tr', null, CC.h('td', null, CC.h('b', null, m.name)), CC.h('td', null, m.topic), CC.h('td', null, m.minutes + ' min')));
+      });
+    })();
+  </script>
+</body>
+</html>

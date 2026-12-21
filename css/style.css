@@ -407,3 +407,12 @@ details.ref summary { cursor: pointer; }
 a.step.tool { text-decoration: none; color: inherit; transition: transform .12s; }
 a.step.tool:hover { transform: translateY(-3px); }
 svg.chart { width: 100%; height: auto; }
+
+.demo-row { align-items: end; max-width: 560px; }
+.lesson-text { font-weight: 600; min-height: 1.4em; }
+@media print {
+  #top, nav.lab-nav, .no-print, .site-foot, .sound-toggle { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+.demo-row .btn { justify-self: start; }

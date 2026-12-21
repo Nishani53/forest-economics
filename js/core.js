@@ -40,7 +40,7 @@
   CC.MODULES = [
     { id: 'when-to-cut', code: 'CUT', name: 'When to Cut?', topic: 'Optimal rotation: MSY, NPV and LEV', area: 'Forest economics', status: 'ready', icon: 'axe', minutes: '45–60' },
     { id: 'woodlot-budget', code: 'BUD', name: 'Woodlot Budget', topic: 'The equi-marginal rule', area: 'Forest economics', status: 'ready', icon: 'coins', minutes: '30–45' },
-    { id: 'holiday-tree-farm', name: 'Holiday Tree Farm', topic: 'NPV, BCR and IRR', area: 'Forest economics', status: 'ready', code: 'HOL', minutes: '10–15', icon: 'tree' },
+    { id: 'holiday-tree-farm', name: 'Holiday Tree Farm', topic: 'NPV, budget limits and IRR', area: 'Forest economics', status: 'ready', code: 'HOL', minutes: '10–15', icon: 'tree' },
     { id: 'timber-sale', name: 'Timber Sale', topic: 'Appraisal and bidding', area: 'Forest economics', status: 'ready', code: 'SAL', minutes: '10–15', icon: 'gavel' },
     { id: 'timber-market', name: 'Timber Market', topic: 'Supply, demand and elasticity', area: 'Forest economics', status: 'ready', code: 'MKT', minutes: '10–15', icon: 'chart' },
     { id: 'big-win', name: 'The Big Win', topic: 'Time value and payment series', area: 'Forest economics', status: 'ready', code: 'WIN', minutes: '10–15', icon: 'clock' },

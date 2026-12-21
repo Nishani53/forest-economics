@@ -5,6 +5,8 @@
 - Lecturer answer keys for every mission: each option's result, score and working, in the order students see them, plus student and answer-key workbooks.
 - Economics lab: investment calculator (NPV, IRR, benefit-cost ratio, payback, break-even, sensitivity, Monte Carlo risk) and rotation explorer (MAI, PAI, NPV, LEV) with charts and CSV export.
 - Estate simulator: three 100-ha stands for 60 years with price swings, storms, thinning and harvests.
+- Guided demo, instructor manual (printable), About & cite page with CITATION.cff, and a feedback page linked to GitHub issue forms.
+- Browser tests (Playwright) play all 20 modules on every push.
 - Teaching resources: formulas for every module, lesson plan, rubric, data links and reading.
 
 ## Fairness and accuracy
