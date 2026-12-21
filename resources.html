@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching resources — Canopy & Capital</title>
+  <meta name="description" content="Formulas behind every Canopy & Capital module, a lesson plan, a grading rubric and links to real forest data.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <nav class="lab-nav section" aria-label="Tools">
+    <a href="index.html">Modules</a>
+    <a href="lab.html">Economics lab</a>
+    <a href="simulator.html">Estate simulator</a>
+    <a href="resources.html">Teaching resources</a>
+    <a href="lecturer.html">Lecturer tools</a>
+  </nav>
+  <main class="section tool-page">
+    <div class="eyebrow">Teaching resources</div>
+    <h1>The ideas behind every module</h1>
+    <p class="lead">A quick reference for students and lecturers: the formula each module practises, a lesson plan, a rubric, and where to find real data.</p>
+
+    <section class="card">
+      <h2>Lesson plan for a decision mission (about 30 minutes)</h2>
+      <ol>
+        <li><b>5 min.</b> Introduce the idea and the formula. Create a class code in <a href="lecturer.html">Lecturer tools</a>.</li>
+        <li><b>10–15 min.</b> Teams of two to four play the three rounds. The scratch calculator is built in.</li>
+        <li><b>5 min.</b> Teams read out their team name, three scores and result code. The scoreboard checks each code.</li>
+        <li><b>10 min.</b> Discuss the questions shown on the debrief screen. Ask why the best option changed between rounds.</li>
+      </ol>
+      <p>The two full simulations, <b>When to Cut?</b> and <b>Woodlot Budget</b>, each fill a 45–60 minute lab.</p>
+    </section>
+
+    <section class="card">
+      <h2>Suggested rubric for written follow-up</h2>
+      <table class="key-table">
+        <tr><th>Calculation (40%)</th><td>Correct formula, correct numbers, units stated.</td></tr>
+        <tr><th>Reasoning (40%)</th><td>Explains why the best option wins and what would change the answer.</td></tr>
+        <tr><th>Limits (20%)</th><td>Names at least one thing the model leaves out and how it could matter.</td></tr>
+      </table>
+      <p class="muted small">Result codes are simple checksums that catch copying mistakes. They are not secure, so use them for practice and participation, not for high-stakes grades.</p>
+    </section>
+
+    <section class="card">
+      <h2>Formulas, module by module</h2>
+      <div class="formulas">
+        <div><b>When to Cut?</b><code>MAI = V(t) ÷ t · NPV = R(t) ÷ (1+i)ᵗ − C · LEV = [R(t) − C(1+i)ᵗ] ÷ [(1+i)ᵗ − 1]</code></div>
+        <div><b>Woodlot Budget</b><code>Equi-marginal rule: MB₁ ÷ P₁ = MB₂ ÷ P₂ = … = MBₙ ÷ Pₙ</code></div>
+      </div>
+      <div id="module-ref"></div>
+    </section>
+
+    <section class="card">
+      <h2>Real data for projects</h2>
+      <p>The game uses made-up numbers. For homework with real data, these public sources are a good start:</p>
+      <ul>
+        <li><a href="https://research.fs.usda.gov/programs/fia" target="_blank" rel="noopener">USDA Forest Service, Forest Inventory and Analysis</a>: forest area, volume and growth by state and county.</li>
+        <li><a href="https://www.fao.org/faostat/" target="_blank" rel="noopener">FAOSTAT</a>: world production and trade of roundwood, sawnwood, panels and paper.</li>
+        <li><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>: interest rates, inflation and lumber price indexes for discount-rate exercises.</li>
+        <li><a href="https://www.maine.gov/dacf/mfs/" target="_blank" rel="noopener">Maine Forest Service</a>: stumpage price reports and harvest data for the Northeast.</li>
+      </ul>
+      <p class="muted small">Ideas: compare a state’s stumpage prices with the game’s; redo When to Cut? with a real interest rate; compare community forest revenue in Nepal with household needs and conservation goals.</p>
+    </section>
+
+    <section class="card">
+      <h2>Further reading</h2>
+      <ul>
+        <li>Faustmann, M. (1849). The original land-expectation formula (English translation in the <i>Journal of Forest Economics</i>, 1995).</li>
+        <li>Samuelson, P. A. (1976). Economics of forestry in an evolving society. <i>Economic Inquiry</i> 14: 466–492.</li>
+        <li>Newman, D. H. (2002). Forestry’s golden rule and the development of the optimal forest rotation literature. <i>Journal of Forest Economics</i> 8: 5–27.</li>
+        <li>Klemperer, W. D. (1996). <i>Forest Resource Economics and Finance</i>. McGraw-Hill.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p class="credit">Designed by <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">Naresh Khanal</a> · <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">nareshkhanal.com.np</a></p>
+    <p>All numbers are illustrative and made for teaching. They are realistic in range, not market data.</p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/modules/decision-lab.js"></script>
+  <script>
+    (function () {
+      var CC = window.CC, h = CC.h;
+      document.getElementById('top').replaceWith(CC.topBar({ extra: h('a', { href: 'lecturer.html' }, 'Lecturer tools') }));
+      var host = document.getElementById('module-ref');
+      CC.MODULES.forEach(function (m) {
+        var s = CC.decisionSpecs[m.id];
+        if (!s) return;
+        host.appendChild(h('details', { class: 'ref' },
+          h('summary', null, h('b', null, m.name), ' · ', m.topic),
+          h('p', null, s.concept),
+          h('div', { class: 'formulas' }, s.formulas.map(function (f) { return h('div', null, h('b', null, f[0]), h('code', null, f[1])); })),
+          h('ol', { class: 'discuss' }, s.questions.map(function (q) { return h('li', null, q); }))));
+      });
+    })();
+  </script>
+</body>
+</html>

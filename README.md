@@ -11,23 +11,34 @@ Student teams run a forest, make the calls and see how close they came to the be
 
 ## Modules
 
-| Module | Topic | Status |
+Two full simulations (45–60 minutes each) and 18 decision missions (10–15 minutes each, three rounds).
+
+| Module | Topic | Type |
 | --- | --- | --- |
-| **When to Cut?** | Optimal rotation: MAI/PAI (MSY), NPV of one rotation, LEV (Faustmann) | Playable |
-| **Woodlot Budget** | The equi-marginal rule, benefit per dollar | Playable |
-| Holiday Tree Farm | NPV, BCR, IRR | Planned |
-| Timber Sale | Appraisal and bidding | Planned |
-| Timber Market | Supply, demand, elasticity | Planned |
-| The Big Win | Time value, payment series | Planned |
-| Invest or Not? | Stand improvement, willingness to pay | Planned |
-| Storm Season | Risk, expected value | Planned |
-| Harvest Scheduler | Linear programming | Planned |
-| Road Builder | Roads, haul, fixed costs (MILP) | Planned |
-| Green-Up Puzzle | Adjacency (MILP) | Planned |
-| Habitat Keeper | Wildlife, goal programming | Planned |
-| Carbon Credits | Ecosystem service markets | Planned |
-| Who Owns the Forest? | Landowner goals | Planned |
-| Mill Town | Regional economic impact | Planned |
+| **When to Cut?** | Optimal rotation: MAI/PAI (MSY), NPV of one rotation, LEV (Faustmann) | Full simulation |
+| **Woodlot Budget** | The equi-marginal rule, benefit per dollar | Full simulation |
+| Holiday Tree Farm | NPV, capital rationing, IRR | Mission |
+| Timber Sale | Comparing bids, residual appraisal | Mission |
+| Timber Market | Equilibrium, supply shifts, revenue and elasticity | Mission |
+| The Big Win | Annuities, perpetuities, growing perpetuities | Mission |
+| Invest or Not? | Stand improvement, willingness to pay | Mission |
+| Storm Season | Risk, expected value, insurance | Mission |
+| Harvest Scheduler | Linear programming with an even-flow rule | Mission |
+| Road Builder | Fixed costs and yes/no decisions | Mission |
+| Green-Up Puzzle | Adjacency (integer programming) | Mission |
+| Habitat Keeper | Goal programming | Mission |
+| Carbon Credits | Additionality and buffer pools | Mission |
+| Who Owns the Forest? | Owner objectives and utility | Mission |
+| Mill Town | Output and job multipliers, leakage | Mission |
+| The Forest Auction | First-price sealed bids, bid shading | Mission |
+| Forest vs. Farm | Land expectation value and land use | Mission |
+| The Changing Climate | Adaptation under uncertainty | Mission |
+| Across the Border | Exchange rates, tariffs, freight | Mission |
+| Timber Supply Chain | Delivered cost | Mission |
+
+**How the missions stay fair.** Every number comes from the class code, so a new code gives new numbers and usually a different best answer. Options are shuffled. Each round is rebuilt until it has exactly one best option. Scores give 100 for the best option, 0 for the worst or a rule-breaking option, and partial credit in between. After each round, every option is worked out step by step.
+
+**Other pages.** `lab.html`: investment calculator (NPV, IRR, BCR, payback, sensitivity, Monte Carlo risk) and rotation explorer (MAI, PAI, NPV, LEV with charts). `simulator.html`: a 60-year, three-stand estate game with prices, storms, thinning and harvests. `resources.html`: formulas for every module, lesson plan, rubric and data links.
 
 ## Put it online with GitHub Pages (about 5 minutes)
 
@@ -53,7 +64,9 @@ Levels: **Practice** (hints, can step back), **Standard** (choose the right sign
 - `js/core.js`: seeded random numbers, class codes, region presets and the forest economics model.
 - `js/ui.js`: shared interface pieces: icons, charts, sounds, toasts.
 - `js/scene.js`: the animated forest stand.
-- `js/modules/*.js`: one file per module.
+- `js/modules/*.js`: the two full simulations, and `decision-lab.js` with all 18 missions.
+- `js/lab-engine.js`, `js/lab.js`, `js/simulator.js`: the Economics lab and the estate simulator.
+- `tests/check.js`: run `node tests/check.js`. It plays 24,300 rounds and fails if any round has two best answers, broken text, or the same winning option for almost every class code.
 - `index.html`, `play.html`, `lecturer.html`: the three pages.
 
 Plain HTML, CSS and JavaScript with no build step and no dependencies, so anyone can read and edit it.

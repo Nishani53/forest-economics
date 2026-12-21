@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: Please cite this software if you use it.
+title: Canopy & Capital
+version: 2.0.0
+authors:
+  - family-names: Khanal
+    given-names: Naresh
+repository-code: https://github.com/Nishani53/forest-economics
+license: MIT

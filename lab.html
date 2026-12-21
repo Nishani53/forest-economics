@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Economics lab — Canopy & Capital</title>
+  <meta name="description" content="Free forest economics calculator: NPV, IRR, payback, sensitivity, risk and optimal rotation age (MAI, NPV, Faustmann LEV).">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <nav class="lab-nav section" aria-label="Tools">
+    <a href="index.html">Modules</a>
+    <a href="lab.html">Economics lab</a>
+    <a href="simulator.html">Estate simulator</a>
+    <a href="resources.html">Teaching resources</a>
+    <a href="lecturer.html">Lecturer tools</a>
+  </nav>
+  <main class="section tool-page">
+    <div class="eyebrow">Economics lab</div>
+    <h1>Try your own numbers</h1>
+    <p class="lead">Two calculators for homework and lecture. Change any number and the results update at once. Download the table to check it in Excel.</p>
+
+    <section class="card">
+      <h2>1 · Is this investment worth it?</h2>
+      <p class="muted">A cost today, then the same net income at the end of every year, and an optional value at the end (for example, the land or the timber left standing).</p>
+      <form id="cf" class="lab-grid" autocomplete="off">
+        <label>Cost today ($)<input id="cf-cost" type="number" min="0" step="any" value="12000" required></label>
+        <label>Net income each year ($)<input id="cf-inc" type="number" step="any" value="1500" required></label>
+        <label>Years<input id="cf-years" type="number" min="1" max="100" step="1" value="15" required></label>
+        <label>Value at the end ($)<input id="cf-end" type="number" min="0" step="any" value="4000" required></label>
+        <label>Discount rate (%)<input id="cf-rate" type="number" min="0" max="50" step="0.1" value="5" required></label>
+        <label>Income uncertainty (± %)<input id="cf-risk" type="number" min="0" max="100" step="1" value="30" required></label>
+      </form>
+      <div id="cf-err" class="err" role="alert"></div>
+      <div id="cf-stats" class="stat-tiles" aria-live="polite"></div>
+      <div class="grid-2">
+        <div><h3>NPV at different discount rates</h3><div id="cf-chart"></div></div>
+        <div><h3>Sensitivity</h3><div id="cf-sens"></div><h3>Risk (1,000 simulated futures)</h3><div id="cf-risk-out"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · When should this stand be cut?</h2>
+      <p class="muted">One hectare of even-aged forest, planted today and clearcut at the age you choose. Volume follows a Chapman–Richards growth curve.</p>
+      <form id="rot" class="lab-grid" autocomplete="off">
+        <label>Planting cost ($/ha)<input id="rot-cost" type="number" min="0" step="any" value="900" required></label>
+        <label>Stumpage price ($/m³)<input id="rot-price" type="number" min="0.01" step="any" value="35" required></label>
+        <label>Discount rate (%)<input id="rot-rate" type="number" min="0.1" max="20" step="0.1" value="4" required></label>
+        <label>Site quality
+          <select id="rot-site">
+            <option value="250">Poor (250 m³/ha at maturity)</option>
+            <option value="350" selected>Average (350 m³/ha)</option>
+            <option value="480">Good (480 m³/ha)</option>
+          </select></label>
+      </form>
+      <div id="rot-err" class="err" role="alert"></div>
+      <div id="rot-stats" class="stat-tiles" aria-live="polite"></div>
+      <div class="grid-2">
+        <div><h3>Value by harvest age</h3><div id="rot-chart"></div></div>
+        <div><h3>Growth: MAI and PAI</h3><div id="rot-growth"></div></div>
+      </div>
+      <p class="muted small">MAI = volume ÷ age; PAI = growth in the last year. NPV counts one rotation; LEV (Faustmann) counts identical rotations forever, so it also values the bare land. No thinnings, taxes or annual costs.</p>
+      <button id="rot-csv" class="btn ghost" type="button">Download the rotation table (CSV)</button>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p class="credit">Designed by <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">Naresh Khanal</a> · <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">nareshkhanal.com.np</a></p>
+    <p>All numbers are illustrative and made for teaching. They are realistic in range, not market data.</p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/lab-engine.js"></script>
+  <script src="js/lab.js"></script>
+</body>
+</html>

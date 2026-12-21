@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estate simulator — Canopy & Capital</title>
+  <meta name="description" content="Run a 300-hectare forest estate for 60 years: thin, harvest, replant, and ride out storms and price swings.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="top"></div>
+  <nav class="lab-nav section" aria-label="Tools">
+    <a href="index.html">Modules</a>
+    <a href="lab.html">Economics lab</a>
+    <a href="simulator.html">Estate simulator</a>
+    <a href="resources.html">Teaching resources</a>
+    <a href="lecturer.html">Lecturer tools</a>
+  </nav>
+  <main class="section tool-page">
+    <div class="eyebrow">Estate simulator</div>
+    <h1>Run the estate for 60 years</h1>
+    <p class="lead">You manage three 100-hectare stands. Timber prices move every year and storms can strike. Thin to earn early income, harvest when the time is right, and try to finish with money in the bank <em>and</em> a healthy forest.</p>
+    <div id="sim"></div>
+    <p class="muted small">The model is simple and illustrative: Chapman–Richards growth (up to about 350 m³/ha), a mean-reverting price, a 2% yearly storm risk per stand, and fixed costs. Carbon is a rough proxy (about 0.9 t CO₂e per m³ of stem wood); habitat rewards older stands. It is a teaching tool, not a forecast.</p>
+  </main>
+  <footer class="site-foot">
+    <p class="credit">Designed by <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">Naresh Khanal</a> · <a href="https://nareshkhanal.com.np/" target="_blank" rel="noopener">nareshkhanal.com.np</a></p>
+    <p>All numbers are illustrative and made for teaching. They are realistic in range, not market data.</p>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/lab-engine.js"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>

@@ -40,20 +40,21 @@
   CC.MODULES = [
     { id: 'when-to-cut', code: 'CUT', name: 'When to Cut?', topic: 'Optimal rotation: MSY, NPV and LEV', area: 'Forest economics', status: 'ready', icon: 'axe', minutes: '45–60' },
     { id: 'woodlot-budget', code: 'BUD', name: 'Woodlot Budget', topic: 'The equi-marginal rule', area: 'Forest economics', status: 'ready', icon: 'coins', minutes: '30–45' },
-    { id: 'holiday-tree-farm', name: 'Holiday Tree Farm', topic: 'NPV, BCR and IRR', area: 'Forest economics', status: 'soon', icon: 'tree' },
-    { id: 'timber-sale', name: 'Timber Sale', topic: 'Appraisal and bidding', area: 'Forest economics', status: 'soon', icon: 'gavel' },
-    { id: 'timber-market', name: 'Timber Market', topic: 'Supply, demand and elasticity', area: 'Forest economics', status: 'soon', icon: 'chart' },
-    { id: 'big-win', name: 'The Big Win', topic: 'Time value and payment series', area: 'Forest economics', status: 'soon', icon: 'clock' },
-    { id: 'invest-or-not', name: 'Invest or Not?', topic: 'Stand improvement and willingness to pay', area: 'Forest economics', status: 'soon', icon: 'sprout' },
-    { id: 'storm-season', name: 'Storm Season', topic: 'Risk and expected value', area: 'Forest economics', status: 'soon', icon: 'storm' },
-    { id: 'harvest-scheduler', name: 'Harvest Scheduler', topic: 'Linear programming', area: 'Management planning', status: 'soon', icon: 'calendar' },
-    { id: 'road-builder', name: 'Road Builder', topic: 'Roads, haul and fixed costs', area: 'Management planning', status: 'soon', icon: 'road' },
-    { id: 'green-up', name: 'Green-Up Puzzle', topic: 'Adjacency and integer programming', area: 'Management planning', status: 'soon', icon: 'grid' },
-    { id: 'habitat-keeper', name: 'Habitat Keeper', topic: 'Wildlife and goal programming', area: 'Multiple use', status: 'soon', icon: 'owl' },
-    { id: 'carbon-credits', name: 'Carbon Credits', topic: 'Ecosystem service markets', area: 'Multiple use', status: 'soon', icon: 'leaf' },
-    { id: 'who-owns', name: 'Who Owns the Forest?', topic: 'Landowner goals', area: 'Owners and policy', status: 'soon', icon: 'people' },
-    { id: 'mill-town', name: 'Mill Town', topic: 'Regional economic impact', area: 'Regional impact', status: 'soon', icon: 'factory' }
+    { id: 'holiday-tree-farm', name: 'Holiday Tree Farm', topic: 'NPV, BCR and IRR', area: 'Forest economics', status: 'ready', code: 'HOL', minutes: '10–15', icon: 'tree' },
+    { id: 'timber-sale', name: 'Timber Sale', topic: 'Appraisal and bidding', area: 'Forest economics', status: 'ready', code: 'SAL', minutes: '10–15', icon: 'gavel' },
+    { id: 'timber-market', name: 'Timber Market', topic: 'Supply, demand and elasticity', area: 'Forest economics', status: 'ready', code: 'MKT', minutes: '10–15', icon: 'chart' },
+    { id: 'big-win', name: 'The Big Win', topic: 'Time value and payment series', area: 'Forest economics', status: 'ready', code: 'WIN', minutes: '10–15', icon: 'clock' },
+    { id: 'invest-or-not', name: 'Invest or Not?', topic: 'Stand improvement and willingness to pay', area: 'Forest economics', status: 'ready', code: 'INV', minutes: '10–15', icon: 'sprout' },
+    { id: 'storm-season', name: 'Storm Season', topic: 'Risk and expected value', area: 'Forest economics', status: 'ready', code: 'STM', minutes: '10–15', icon: 'storm' },
+    { id: 'harvest-scheduler', name: 'Harvest Scheduler', topic: 'Linear programming', area: 'Management planning', status: 'ready', code: 'SCH', minutes: '10–15', icon: 'calendar' },
+    { id: 'road-builder', name: 'Road Builder', topic: 'Roads, haul and fixed costs', area: 'Management planning', status: 'ready', code: 'ROD', minutes: '10–15', icon: 'road' },
+    { id: 'green-up', name: 'Green-Up Puzzle', topic: 'Adjacency and integer programming', area: 'Management planning', status: 'ready', code: 'GRN', minutes: '10–15', icon: 'grid' },
+    { id: 'habitat-keeper', name: 'Habitat Keeper', topic: 'Wildlife and goal programming', area: 'Multiple use', status: 'ready', code: 'HAB', minutes: '10–15', icon: 'owl' },
+    { id: 'carbon-credits', name: 'Carbon Credits', topic: 'Ecosystem service markets', area: 'Multiple use', status: 'ready', code: 'CAR', minutes: '10–15', icon: 'leaf' },
+    { id: 'who-owns', name: 'Who Owns the Forest?', topic: 'Landowner goals', area: 'Owners and policy', status: 'ready', code: 'OWN', minutes: '10–15', icon: 'people' },
+    { id: 'mill-town', name: 'Mill Town', topic: 'Regional economic impact', area: 'Regional impact', status: 'ready', code: 'MIL', minutes: '10–15', icon: 'factory' }
   ];
+  CC.MODULES.push({id:'forest-auction',code:'AUC',name:'The Forest Auction',topic:'Expected bidding profit',area:'Applied economics',status:'ready',icon:'chart',minutes:'10–15'},{id:'forest-vs-farm',code:'LND',name:'Forest vs. Farm',topic:'Land use',area:'Applied economics',status:'ready',icon:'chart',minutes:'10–15'},{id:'changing-climate',code:'CLM',name:'The Changing Climate',topic:'Adaptation',area:'Applied economics',status:'ready',icon:'chart',minutes:'10–15'},{id:'across-border',code:'TRD',name:'Across the Border',topic:'Trade',area:'Applied economics',status:'ready',icon:'chart',minutes:'10–15'},{id:'timber-supply-chain',code:'SUP',name:'Timber Supply Chain',topic:'Delivered cost',area:'Applied economics',status:'ready',icon:'chart',minutes:'10–15'});
   CC.moduleByCode = (code) => CC.MODULES.find((m) => m.code === code);
   CC.moduleById = (id) => CC.MODULES.find((m) => m.id === id);
 

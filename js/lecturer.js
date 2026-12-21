@@ -47,6 +47,7 @@
     const seed = (seedIn.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '') || CC.randomSeed(4);
     const region = modSel.value === 'CUT' ? regSel.value : 'GEN';
     const code = CC.makeClassCode(modSel.value, region, Number(diffSel.value), seed);
+    if (!CC.parseClassCode(code)) { CC.toast('Use a seed of 2–12 letters or digits.', 'warn'); return; }
     showCode(code, out);
   }
 
@@ -68,8 +69,36 @@
     host.appendChild(keyCard(parsed));
   }
 
+  /* ---------- answer key for the 18 decision missions ---------- */
+  function decisionKey(parsed) {
+    const rounds = CC.decisionRounds(parsed), spec = CC.decisionSpecs[parsed.module.id];
+    return h('div', { style: { marginTop: '16px' } },
+      h('h3', null, 'Answer key · ' + parsed.module.name + ' · ' + parsed.code),
+      rounds.map((q, i) => h('div', { class: 'key-round' },
+        h('h4', null, 'Round ' + (i + 1) + ': ' + q.title),
+        h('p', { class: 'muted small' }, q.story + ' ' + q.ask),
+        h('table', { class: 'key-table' },
+          h('tr', null, h('th', null, 'Option (as shown, A–D)'), h('th', null, 'Result'), h('th', null, 'Score'), h('th', null, 'Working')),
+          q.options.map((o, k) => h('tr', { class: CC.decisionIsBest(q, o) ? 'best' : '' },
+            h('td', null, 'ABCD'[k] + '. ' + o.name + (CC.decisionIsBest(q, o) ? ' ★' : '')),
+            h('td', null, o.value === null ? 'Not allowed' : q.show(o.value)),
+            h('td', null, CC.decisionScore(q, o)),
+            h('td', { class: 'work' }, o.work)))))),
+      h('p', { class: 'muted small' }, 'Scoring: best option 100, worst option or a rule-breaking option 0, partial credit in proportion to the objective. Options appear in the same order for every team with this code.'),
+      h('h3', null, 'Lesson plan (about 30 minutes)'),
+      h('ol', null,
+        h('li', null, 'Introduce the idea (5 min): ' + spec.concept),
+        h('li', null, 'Teams play the three rounds (10–15 min). Encourage the scratch calculator.'),
+        h('li', null, 'Collect result codes in the scoreboard below.'),
+        h('li', null, 'Discuss (10 min): ' + spec.questions.join(' '))),
+      h('div', { class: 'key-actions' },
+        h('button', { class: 'btn ghost', onclick: () => CC.downloadCSV(parsed.module.id + '_' + parsed.code + '_workbook.csv', CC.decisionCSV(parsed, false)) }, CC.icon('download', 18), ' Excel bridge: student workbook'),
+        h('button', { class: 'btn ghost', onclick: () => CC.downloadCSV(parsed.module.id + '_' + parsed.code + '_key.csv', CC.decisionCSV(parsed, true)) }, CC.icon('download', 18), ' Excel bridge: answer key')));
+  }
+
   /* ---------- answer key ---------- */
   function keyCard(parsed) {
+    if (CC.decisionSpecs[parsed.module.id]) return decisionKey(parsed);
     const isCut = parsed.module.id === 'when-to-cut';
     const key = isCut ? CC.cutKey(parsed) : CC.woodlotKey(parsed);
     const plan = PLANS[parsed.module.id] || [];
@@ -99,7 +128,7 @@
     lookOut));
 
   /* ---------- 3. Scoreboard with result checking ---------- */
-  const rows = [];
+  const rows = CC.store.get('scoreboard-v2', []);
   const bCode = h('input', { id: 'bcode', placeholder: 'Class code' });
   const bTeam = h('input', { id: 'bteam', placeholder: 'Team name' });
   const bScores = h('input', { id: 'bscores', placeholder: 'e.g. 92 / 85 / 100' });
@@ -107,10 +136,11 @@
   const board = h('div');
   function addRow() {
     const p = CC.parseClassCode(bCode.value);
-    const scores = (bScores.value.match(/\d+/g) || []).map(Number);
-    if (!p || !bTeam.value.trim() || scores.length !== 3) { CC.toast('Enter a valid class code, a team name and three scores.', 'warn'); return; }
+    const scores = bScores.value.trim().split(/\s*[/,]\s*|\s+/).map(x => /^\d{1,3}$/.test(x) ? Number(x) : NaN);
+    if (!p || !bTeam.value.trim() || scores.length !== 3 || scores.some(x => !Number.isInteger(x) || x < 0 || x > 100)) { CC.toast('Enter a valid class code, a team name and three scores.', 'warn'); return; }
     const expected = CC.resultCode(p.code, bTeam.value, scores);
     rows.push({ code: p.code, team: bTeam.value.trim(), scores, total: scores.reduce((a, b) => a + b, 0), ok: expected === bResult.value.trim().toUpperCase() });
+    CC.store.set('scoreboard-v2', rows);
     bTeam.value = ''; bScores.value = ''; bResult.value = ''; bTeam.focus();
     paintBoard();
   }
@@ -120,7 +150,7 @@
     const sorted = rows.slice().sort((a, b) => (b.ok - a.ok) || (b.total - a.total));
     board.appendChild(h('table', { class: 'key-table board' },
       h('tr', null, h('th', null, '#'), h('th', null, 'Team'), h('th', null, 'Scores'), h('th', null, 'Total'), h('th', null, 'Result code')),
-      sorted.map((r, i) => h('tr', null, h('td', null, i + 1), h('td', null, r.team), h('td', null, r.scores.join(' / ')), h('td', null, h('b', null, r.total)), h('td', { class: r.ok ? 'ok' : 'bad' }, r.ok ? 'Verified' : 'Does not match')))));
+      sorted.map((r, i) => h('tr', null, h('td', null, i + 1), h('td', null, r.team), h('td', null, r.scores.join(' / ')), h('td', null, h('b', null, r.total)), h('td', { class: r.ok ? 'ok' : 'bad' }, r.ok ? 'Checksum matches' : 'Does not match')))));
   }
   function projector() {
     const sorted = rows.filter((r) => r.ok).sort((a, b) => b.total - a.total);
@@ -131,10 +161,18 @@
         sorted.map((r, i) => h('tr', null, h('td', null, i === 0 ? '🏆' : i + 1), h('td', null, r.team), h('td', null, r.total)))));
     document.body.appendChild(layer);
   }
+  function exportBoard() {
+    const safe = (t) => (/^[=+@-]/.test(t) ? "'" + t : t);   // stop spreadsheet formula injection
+    CC.downloadCSV('scoreboard.csv', [['Class', 'Team', 'Scores', 'Total', 'Checksum matches']].concat(rows.map((r) => [r.code, safe(r.team), r.scores.join(' / '), r.total, r.ok ? 'yes' : 'no'])));
+  }
+  function clearBoard() {
+    if (!confirm('Clear the scoreboard saved in this browser?')) return;
+    rows.length = 0; CC.store.set('scoreboard-v2', rows); paintBoard();
+  }
   bCode.addEventListener('change', () => { bCode.value = bCode.value.toUpperCase(); });
   root.appendChild(h('section', { class: 'card' },
     h('div', { class: 'eyebrow' }, 'End of the lab'), h('h2', null, CC.icon('star', 24), 'Check result codes and rank the room'),
-    h('p', { class: 'muted' }, 'Each team reads out its team name, three scores and the result code from its debrief screen. A code only matches if the scores were not changed. This board lives in this browser tab only.'),
+    h('p', { class: 'muted' }, 'Each team reads out its team name, three scores and the result code from its debrief screen. Checksums detect accidental transcription errors, not cheating. Records persist in this browser when storage is available.'),
     h('div', { class: 'form-grid' },
       h('div', { class: 'field' }, h('label', { for: 'bcode' }, 'Class code'), bCode),
       h('div', { class: 'field' }, h('label', { for: 'bteam' }, 'Team name'), bTeam),
@@ -142,7 +180,9 @@
       h('div', { class: 'field' }, h('label', { for: 'bresult' }, 'Result code'), bResult),
       h('button', { class: 'btn primary', style: { height: '50px', marginBottom: '12px' }, onclick: addRow }, 'Add team')),
     board,
-    h('div', { class: 'modal-actions', style: { justifyContent: 'flex-start' } }, h('button', { class: 'btn gold', onclick: projector }, 'Show on projector'))));
+    h('div', { class: 'modal-actions', style: { justifyContent: 'flex-start' } }, h('button', { class: 'btn gold', onclick: projector }, 'Show on projector'), 
+      h('button', { class: 'btn ghost', onclick: exportBoard }, 'Export CSV'),
+      h('button', { class: 'btn ghost', onclick: clearBoard }, 'Clear records'))));
   paintBoard();
 
   /* ---------- 4. About ---------- */
