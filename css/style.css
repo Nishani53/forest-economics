@@ -387,7 +387,7 @@ body > .leafburst { position: fixed; }
 /* ---------- Tool pages (lab, simulator, resources) ---------- */
 .lab-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 nav.lab-nav { padding-top: 18px; padding-bottom: 0; }
-nav.lab-nav a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-weight: 600; text-decoration: none; color: var(--ink); }
+nav.lab-nav a { white-space: nowrap; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-weight: 600; text-decoration: none; color: var(--ink); }
 nav.lab-nav a:hover { border-color: var(--forest); }
 .tool-page { display: grid; gap: 18px; padding-top: 20px; }
 .tool-page > h1 { margin: 0; }
@@ -422,10 +422,21 @@ svg.chart { width: 100%; height: auto; }
 .site-foot p { margin: 0 0 10px; font-size: 16px; }
 .site-foot .credit { font-size: 20px; font-weight: 600; }
 .site-foot .credit a { font-weight: 700; }
-.site-foot p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
 .site-foot a { text-underline-offset: 4px; }
 @media (max-width: 600px) {
   .site-foot { padding: 24px 16px 32px; }
   .site-foot p { font-size: 15px; }
   .site-foot .credit { font-size: 18px; }
 }
+
+/* Top page menu: one neat line on laptops, an even 3 × 3 grid on tablets and phones */
+nav.lab-nav { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+nav.lab-nav a { font-size: 14px; padding: 6px 11px; flex: none; text-align: center; }
+@media (max-width: 1120px) {
+  nav.lab-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  nav.lab-nav a { white-space: normal; }
+}
+@media (max-width: 480px) {
+  nav.lab-nav a { font-size: 13px; padding: 6px 6px; }
+}
+.site-foot a { white-space: nowrap; }
